@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Harbor — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1>Twin Harbor</h1>
+      <p id="tagline">spot the difference</p>
+    </div>
+    <div id="stats">
+      <div class="stat" id="stat-level">
+        <span class="stat-label">Scene</span>
+        <span class="stat-value" id="level-name">Harbor Morning</span>
+      </div>
+      <div class="stat" id="stat-found">
+        <span class="stat-label">Found</span>
+        <span class="stat-value" id="found-count">0 of 7</span>
+      </div>
+      <div class="stat" id="stat-remain">
+        <span class="stat-label">Still hiding</span>
+        <span class="stat-value" id="remain-count">7</span>
+      </div>
+      <div class="stat" id="stat-time">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="time-left">3:00</span>
+      </div>
+      <div class="stat" id="stat-score">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+    </div>
+    <div id="actions">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint <span id="hint-count">3</span></button>
+      <button id="btn-magnifier" type="button" title="Magnifier (M or hold Shift)">Magnifier</button>
+      <button id="btn-restart" type="button" title="Restart scene (R)">Restart</button>
+      <button id="btn-sound" type="button" title="Sound on/off">Sound on</button>
+    </div>
+  </header>
+
+  <section id="board-wrap">
+    <canvas id="board" width="1220" height="486" aria-label="Two near-identical pictures side by side. Click a difference in either picture to mark it."></canvas>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Twin Harbor</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <div id="progress" aria-label="Differences found"></div>
+    <p id="message" role="status">Click a difference in either picture. Quick finds in a row build a combo.</p>
+    <p id="keys">Keys: <kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>R</kbd> restart · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> scene · arrows + <kbd>Enter</kbd> mark without the mouse</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
